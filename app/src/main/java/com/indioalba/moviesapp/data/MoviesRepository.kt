@@ -6,7 +6,6 @@ import kotlinx.coroutines.withContext
 
 class MoviesRepository {
 
-    // simular el delay aquí, vamos a necesitar que sa suspend
     suspend fun fetchPopularMovies(): List<Movie> = withContext(Dispatchers.IO) {
         MoviesClient.service.listPopularMovies(BuildConfig.TMDB_API_KEY, "US")
             .results
