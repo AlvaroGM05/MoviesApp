@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
                         onMovieClick = { movie ->
                             Toast.makeText(
                                 this,
-                                "The Movie clicked: ${movie.title}",
+                                "I have changed this on my home The Movie clicked: ${movie.title}",
                                 Toast.LENGTH_SHORT
                             ).show()
                         })
