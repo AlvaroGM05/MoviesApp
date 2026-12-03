@@ -1,6 +1,7 @@
 package com.indioalba.moviesapp
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,7 +18,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             MoviesAppTheme {
                 Surface {
-                    HomeScreen()
+                    HomeScreen(
+                        onMovieClick = { movie ->
+                            Toast.makeText(
+                                this,
+                                "Movie clicked: ${movie.title}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        })
                 }
             }
         }

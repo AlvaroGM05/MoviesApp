@@ -1,5 +1,6 @@
 package com.indioalba.moviesapp.ui.screens.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -33,7 +34,8 @@ import com.indioalba.moviesapp.ui.screens.Screen
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    vm: HomeViewModel = viewModel()
+    vm: HomeViewModel = viewModel(),
+    onMovieClick: (Movie) -> Unit,
 ) {
     val state = vm.state
     Screen {
@@ -67,7 +69,8 @@ fun HomeScreen(
             ) {
                 items(movies.size) { index ->
                     MovieItem(
-                        movie = movies[index]
+                        movie = movies[index],
+                        { onMovieClick(movies[index]) }
                     )
                 }
             }
@@ -76,8 +79,10 @@ fun HomeScreen(
 }
 
 @Composable
-fun MovieItem(movie: Movie) {
-    Column {
+fun MovieItem(movie: Movie, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier.clickable(onClick = onClick)
+    ) {
         AsyncImage(
             model = movie.poster,
             contentDescription = movie.title,
@@ -97,5 +102,5 @@ fun MovieItem(movie: Movie) {
 @Preview(showBackground = true, widthDp = 300, heightDp = 500)
 @Composable
 fun HomeScreenPreview() {
-    HomeScreen()
+    HomeScreen(onMovieClick = {})
 }
