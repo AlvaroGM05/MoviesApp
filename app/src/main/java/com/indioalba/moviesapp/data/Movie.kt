@@ -7,7 +7,12 @@ data class Movie(
     val id: Int,
     val title: String,
     val description: String,
-    val poster: String
+    val poster: String,
+    val originalLanguage: String = "",
+    val originalTitle: String = "",
+    val releaseDate: String = "",
+    val popularity: Double = 0.0,
+    val voteAverage: Double = 0.0
 )
 
 val movies = (1..20).map { i ->

@@ -38,6 +38,8 @@ private fun apiKeyAsQuery(chain: Interceptor.Chain) = chain.proceed(
     chain
         .request()
         .newBuilder()
+        .addHeader("OS", "Android")
+        .addHeader("Version", BuildConfig.VERSION_CODE.toString())
         // new request con una nueva url , a la que se añade una nueva query api_key
         .url(
             chain.request().url

@@ -1,5 +1,6 @@
 package com.indioalba.moviesapp.ui.screens.home
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -25,7 +26,14 @@ class HomeViewModel : ViewModel() {
     init {
         viewModelScope.launch {
             state = UiState(isLoading = true)
-            state = UiState(movies = moviesRepository.fetchPopularMovies())
+            state = try {
+                val movies = moviesRepository.fetchPopularMovies()
+                Log.d("TMDB", "Recibidas ${movies.size} películas")
+                UiState(movies = movies)
+            } catch (e: Exception) {
+                Log.e("TMDB", "Error al cargar películas", e)
+                UiState(errorMessage = e.message)
+            }
         }
     }
 }

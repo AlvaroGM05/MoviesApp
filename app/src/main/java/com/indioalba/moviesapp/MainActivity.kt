@@ -9,6 +9,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import com.indioalba.moviesapp.ui.screens.home.HomeScreen
 import com.indioalba.moviesapp.ui.theme.MoviesAppTheme
+import com.indioalba.moviesapp.ui.AppNavigation
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
@@ -17,17 +18,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MoviesAppTheme {
-                Surface {
-                    HomeScreen(
-                        onMovieClick = { movie ->
-                            Toast.makeText(
-                                this,
-                                "I have changed this on my home The Movie clicked: ${movie.title}",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        })
+                MoviesAppTheme {
+                    Surface {
+                        AppNavigation()
+                    }
                 }
             }
         }
     }
 }
+

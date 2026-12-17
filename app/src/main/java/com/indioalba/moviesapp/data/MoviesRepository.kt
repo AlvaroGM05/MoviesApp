@@ -11,6 +11,18 @@ class MoviesRepository {
             .results
             .map { it.toDomainMovie() }
     }
+
+    suspend fun searchMovie(texto: String): List<Movie> = withContext(Dispatchers.IO) {
+        MoviesClient.service.searchMovies(BuildConfig.TMDB_API_KEY, texto)
+            .results
+            .map { it.toDomainMovie() }
+    }
+    suspend fun fetchMovieDetails(movieId: Int): Movie =
+        withContext(Dispatchers.IO) {
+            MoviesClient.service
+                .getMovieDetails(movieId, BuildConfig.TMDB_API_KEY)
+                .toDomainMovie()
+        }
 }
 
 private fun RemoteMovie.toDomainMovie(): Movie = Movie(

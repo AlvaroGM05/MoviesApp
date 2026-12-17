@@ -24,7 +24,7 @@ android {
         // 3 retrofit
         val properties = Properties()
         properties.load(project.rootProject.file("local.properties").readText().byteInputStream())
-        val tmdbApiKey = properties.getProperty("TMDB_API_KEY", "")
+        val tmdbApiKey = properties.getProperty("TMDB_API_KEY", "f5f65a1cc4b71a9ab670f5423d70d7fd")
         buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
     }
 
@@ -75,4 +75,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation("androidx.navigation:navigation-compose:2.10.2")
 }
