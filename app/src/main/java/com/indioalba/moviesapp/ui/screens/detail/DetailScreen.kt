@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -23,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -53,7 +55,7 @@ fun DetailScreen(
                 TopAppBar(
                     title = { Text(text = movie.title) },
                     navigationIcon = {
-                        IconButton(onClick = {onBackClick()}) {
+                        IconButton(onClick = onBackClick) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Navigate Back"
@@ -61,6 +63,31 @@ fun DetailScreen(
                         }
                     }
                 )
+            },
+            bottomBar = {
+                Column(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(16.dp)
+                        .fillMaxWidth()
+                        .background(Color.LightGray, MaterialTheme.shapes.medium)
+                        .padding(16.dp)
+                ) {
+                    val style = MaterialTheme.typography.titleMedium
+                    Text(
+                        "Original language: ${movie.originalLanguage}",
+                        style = style,
+                        color = Color.Black
+                    )
+                    Text(
+                        "Original title: ${movie.originalTitle}",
+                        style = style,
+                        color = Color.Black
+                    )
+                    Text("Release date: ${movie.releaseDate}", style = style, color = Color.Black)
+                    Text("Popularity: ${movie.popularity}", style = style, color = Color.Black)
+                    Text("Vote average: ${movie.voteAverage}", style = style, color = Color.Black)
+                }
             }
         ) { paddingValues ->
             Column(
@@ -74,30 +101,16 @@ fun DetailScreen(
                     contentDescription = movie.title,
                     placeholder = painterResource(R.drawable.ic_launcher_background),
                     contentScale = ContentScale.Crop,
-                    onError = { Log.e("Coil", "Image load failed - " + "" + it.result.throwable) },
+                    onError = { Log.e("Coil", "Image load failed - ${it.result.throwable}") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(16/9f)
+                        .aspectRatio(16 / 9f)
                 )
                 Text(
                     text = movie.description,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(16.dp)
                 )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Column(modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth()
-                    .background(color = Color.LightGray)
-                ) {
-                    Text(text = "Original language: ${movie.originalLanguage}" , style = MaterialTheme.typography.titleMedium)
-                    Text(text = "Original title: ${movie.originalTitle}" , style = MaterialTheme.typography.titleMedium)
-                    Text(text = "Release date: ${movie.releaseDate}" , style = MaterialTheme.typography.titleMedium)
-                    Text(text = "Popularity: ${movie.popularity}" , style = MaterialTheme.typography.titleMedium)
-                    Text(text = "Vote average: ${movie.voteAverage}" , style = MaterialTheme.typography.titleMedium)
-                }
             }
         }
     }
