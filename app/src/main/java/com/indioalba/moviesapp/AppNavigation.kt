@@ -1,5 +1,5 @@
 
-package com.indioalba.moviesapp.ui
+package com.indioalba.moviesapp
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
