@@ -9,7 +9,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import com.indioalba.moviesapp.ui.screens.home.HomeScreen
 import com.indioalba.moviesapp.ui.theme.MoviesAppTheme
-import com.indioalba.moviesapp.ui.AppNavigation
+import com.indioalba.moviesapp.AppNavigation
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {

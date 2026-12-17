@@ -29,5 +29,10 @@ private fun RemoteMovie.toDomainMovie(): Movie = Movie(
     id = id,
     title = title,
     description = overview,
-    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: ""
+    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: "",
+    originalLanguage = originalLanguage,
+    originalTitle = originalTitle,
+    releaseDate = releaseDate ?: "",
+    popularity = popularity,
+    voteAverage = voteAverage
 )
